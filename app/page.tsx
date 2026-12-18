@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import { ArrowRight, BriefcaseBusiness, Code2, Download, Layers3, Linkedin, Mail, MapPin, Sparkles } from 'lucide-react';
 import ProjectCard from '@/components/ProjectCard';
-import { projects } from '@/data/projects';
+import { projects, toSummary } from '@/data/projects';
 import { profile, stats } from '@/data/profile';
 
 const featured = projects.filter((project) => project.featured).slice(0, 6);
@@ -47,7 +47,7 @@ export default function Home() {
         </div>
         <Link href="/projects" className="text-link">View all {projects.length} projects <ArrowRight size={16} /></Link>
       </div>
-      <div className="project-grid">{featured.map((project) => <ProjectCard key={project.slug} project={project} />)}</div>
+      <div className="project-grid">{featured.map((project) => <ProjectCard key={project.slug} project={toSummary(project)} />)}</div>
     </section>
 
     <section className="band">

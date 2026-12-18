@@ -1,9 +1,9 @@
 /* eslint-disable @next/next/no-img-element -- static export serves images unoptimised */
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
-import type { Project } from '@/data/projects';
+import type { ProjectSummary } from '@/data/projects';
 
-export default function ProjectCard({ project }: { project: Project }) {
+export default function ProjectCard({ project }: { project: ProjectSummary }) {
   const initials = project.name.split(' ').map((word) => word[0]).join('').slice(0, 3);
   return (
     <Link href={`/projects/${project.slug}`} className="project-card">

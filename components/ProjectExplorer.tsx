@@ -1,16 +1,16 @@
 'use client';
 import { useMemo, useState } from 'react';
 import { Search } from 'lucide-react';
-import { categories, projects } from '@/data/projects';
+import type { ProjectSummary } from '@/data/projects';
 import ProjectCard from './ProjectCard';
 
-export default function ProjectExplorer() {
+export default function ProjectExplorer({ projects, categories }: { projects: ProjectSummary[]; categories: string[] }) {
   const [active, setActive] = useState('All');
   const [query, setQuery] = useState('');
   const filtered = useMemo(() => projects.filter((project) =>
     (active === 'All' || project.category === active) &&
     `${project.name} ${project.description} ${project.category} ${project.stack.join(' ')}`.toLowerCase().includes(query.toLowerCase())
-  ), [active, query]);
+  ), [projects, active, query]);
 
   return <>
     <div className="project-controls">

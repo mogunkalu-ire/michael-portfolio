@@ -26,6 +26,7 @@ export default async function ProjectDetail({ params }: Params) {
   if (index === -1) notFound();
   const project = projects[index];
   const next = projects[(index + 1) % projects.length];
+  const publicUrl = project.internal ? undefined : project.url;
 
   return (
     <article className="container page detail">
@@ -36,11 +37,11 @@ export default async function ProjectDetail({ params }: Params) {
         <p className="lead">{project.description}</p>
         <div className="detail-meta">
           <span className={`status status-${project.status === 'Live' ? 'live' : 'pilot'}`}>{project.status}</span>
-          {project.url && <a className="text-link" href={project.url} target="_blank" rel="noreferrer">Visit live project <ExternalLink size={15} /></a>}
+          {publicUrl && <a className="text-link" href={publicUrl} target="_blank" rel="noreferrer">Visit live project <ExternalLink size={15} /></a>}
         </div>
       </header>
 
-      {project.image && <div className="detail-media"><BrowserFrame src={project.image} alt={`${project.name} screenshot`} url={project.url} priority /></div>}
+      {project.image && <div className="detail-media"><BrowserFrame src={project.image} alt={`${project.name} screenshot`} url={publicUrl} priority /></div>}
 
       <div className="detail-layout">
         <div className="detail-main">
